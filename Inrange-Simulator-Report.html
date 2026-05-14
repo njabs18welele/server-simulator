@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Inrange Support Troubleshooting Simulator Report</title>
+    <style>
+      :root {
+        --text: #182230;
+        --muted: #667085;
+        --border: #d9e2ec;
+        --blue: #2666a8;
+        --soft: #f6f8fb;
+      }
+
+      @page {
+        margin: 18mm 16mm;
+      }
+
+      body {
+        margin: 0;
+        color: var(--text);
+        font: 12px/1.5 "Segoe UI", Arial, sans-serif;
+        background: #fff;
+      }
+
+      h1,
+      h2,
+      h3 {
+        margin: 0;
+        line-height: 1.2;
+      }
+
+      h1 {
+        font-size: 25px;
+        color: #102a43;
+      }
+
+      h2 {
+        margin-top: 24px;
+        padding-bottom: 6px;
+        border-bottom: 1px solid var(--border);
+        font-size: 17px;
+        color: #173b63;
+      }
+
+      h3 {
+        margin-top: 16px;
+        font-size: 13px;
+      }
+
+      p {
+        margin: 7px 0;
+      }
+
+      ul,
+      ol {
+        margin: 7px 0 9px 22px;
+        padding: 0;
+      }
+
+      li {
+        margin: 3px 0;
+      }
+
+      code {
+        font-family: Consolas, "Courier New", monospace;
+        background: #eef2f6;
+        border: 1px solid #d9e2ec;
+        border-radius: 4px;
+        padding: 1px 4px;
+      }
+
+      pre {
+        padding: 10px;
+        overflow: hidden;
+        white-space: pre-wrap;
+        background: #f4f7fa;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+      }
+
+      .cover {
+        padding: 20px 22px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: linear-gradient(180deg, #f8fbff, #fff);
+      }
+
+      .subtitle {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .meta {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin-top: 18px;
+      }
+
+      .meta div,
+      .card {
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--soft);
+        padding: 9px 10px;
+      }
+
+      .meta strong,
+      .card strong {
+        display: block;
+        color: #344054;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+
+      .callout {
+        margin: 12px 0;
+        padding: 10px 12px;
+        border-left: 4px solid var(--blue);
+        background: #f2f8ff;
+        border-radius: 6px;
+      }
+
+      .small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .page-break {
+        break-before: page;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="cover">
+      <h1>Inrange Support Troubleshooting Simulator Report</h1>
+      <p class="subtitle">Tool logic, data model, dependency engine, UI workflow, and training purpose</p>
+      <div class="meta">
+        <div><strong>Audience</strong>Support technicians and trainers</div>
+        <div><strong>Purpose</strong>Infrastructure troubleshooting simulation</div>
+        <div><strong>Version</strong>Current local prototype</div>
+      </div>
+    </section>
+
+    <h2>Purpose</h2>
+    <p>
+      The Inrange Support Troubleshooting Simulator is an internal training tool for support technicians. It helps staff understand how power,
+      network, fibre/SFP, PC/Fusion, controller services, and sensor dependencies interact in a typical Inrange range/server setup.
+    </p>
+    <div class="callout">
+      <strong>Key lesson:</strong> A sensor problem is not always a sensor power problem. It may come from sensor power, the sensor switch,
+      fibre/SFP, the general network, PC 1 / Fusion, controller services, or WAN/cloud connectivity.
+    </div>
+
+    <h2>Main Files</h2>
+    <ul>
+      <li><code>src/data.js</code> - topology data, devices, links, faults, scenarios, playbooks, quiz questions, and configuration.</li>
+      <li><code>src/engine.js</code> - dependency logic that calculates device states.</li>
+      <li><code>src/app.js</code> - simulator UI, topology, layer controls, playbooks, decision tree, and quiz.</li>
+      <li><code>styles.css</code> - visual design, layout, device cards, status colours, lines, groups, and panels.</li>
+      <li><code>server.mjs</code> - local static server.</li>
+    </ul>
+
+    <h2>High-Level Architecture</h2>
+    <p>The tool is data-driven. It stores the infrastructure model as structured data, then the simulation engine calculates the result.</p>
+    <div class="grid">
+      <div class="card"><strong>Data model</strong>Defines devices, links, faults, scenarios, playbooks, and quiz questions.</div>
+      <div class="card"><strong>Simulation engine</strong>Calculates power, network, controller/service, WAN, and impact states.</div>
+      <div class="card"><strong>User interface</strong>Displays topology, controls, selected device reasoning, playbooks, decision tree, and quiz.</div>
+      <div class="card"><strong>Training workflow</strong>Guides support to scope, confirm dependencies, act narrowly, and escalate with evidence.</div>
+    </div>
+
+    <h2>Topology Model</h2>
+    <p>The topology is built from devices and dependency links. Main groups are:</p>
+    <ul>
+      <li><strong>Power Chain:</strong> Mains, UPS, GUDE PDU, Showtec PDU</li>
+      <li><strong>Network Core:</strong> UDM Pro / Router, General Switch</li>
+      <li><strong>Workstations / Controllers:</strong> PC 1 / Fusion, PC 2 / Support</li>
+      <li><strong>Sensor Network:</strong> Sensor Switch</li>
+      <li><strong>Sensor Power:</strong> Sensor PSU A, B, C, D</li>
+      <li><strong>Sensor Devices:</strong> Sensor A, B, C, D</li>
+      <li><strong>Range Edge:</strong> Range Switch A, Range Switch B</li>
+    </ul>
+
+    <h3>Example Sensor Model</h3>
+    <pre><code>{
+  id: "sensorA",
+  label: "Sensor A",
+  type: "Fusion sensor group",
+  powerSource: "sensorPsuA",
+  networkSource: "sensorSwitch",
+  controllerSource: "fusionPc"
+}</code></pre>
+    <p>This means Sensor A depends on Sensor PSU A for power, Sensor Switch for network, and PC 1 / Fusion for controller/service.</p>
+
+    <h2>Range Configuration</h2>
+    <pre><code>export const RANGE_CONFIG = {
+  pcs: 2,
+  sensors: 4,
+  rangeSwitches: 2,
+  sensorControllerMap: {
+    sensorA: "fusionPc",
+    sensorB: "fusionPc",
+    sensorC: "fusionPc",
+    sensorD: "pc2",
+  },
+};</code></pre>
+    <p>
+      This makes the model adjustable for different sites. In the current default model, Sensor A/B/C depend on PC 1 / Fusion,
+      while Sensor D depends on PC 2 / Support.
+    </p>
+
+    <h2>Dependency Types</h2>
+    <ul>
+      <li><strong>Power:</strong> brown/orange dashed lines. Shows which device powers another device.</li>
+      <li><strong>Network:</strong> blue solid lines. Shows LAN reachability.</li>
+      <li><strong>Fibre/SFP:</strong> purple thicker lines. Shows uplink paths.</li>
+      <li><strong>Controller/Service:</strong> teal dotted lines. Shows sensor dependency on PC/Fusion services.</li>
+    </ul>
+
+    <h2>Device States</h2>
+    <ul>
+      <li><strong>Green:</strong> healthy</li>
+      <li><strong>Red:</strong> no power, offline, or direct fault</li>
+      <li><strong>Grey:</strong> powered but unreachable</li>
+      <li><strong>Orange:</strong> degraded, service issue, or controller warning</li>
+    </ul>
+    <p>Device cards show compact badges such as Power OK, No power, Net OK, No link, Ctrl: PC 1, Ctrl down, Svc OK, Svc down, Direct fault, and Affected upstream.</p>
+
+    <div class="page-break"></div>
+    <h2>Simulation Logic</h2>
+    <p>The engine in <code>src/engine.js</code> calculates device state from:</p>
+    <ol>
+      <li>direct faults</li>
+      <li>power dependency</li>
+      <li>network dependency</li>
+      <li>controller/service dependency</li>
+      <li>degraded upstream state</li>
+      <li>WAN-only failure</li>
+      <li>fibre/SFP cut</li>
+      <li>direct vs indirect impact</li>
+    </ol>
+
+    <h3>Power Logic</h3>
+    <p>If a power source fails, downstream powered devices lose power. For example, UPS offline affects GUDE and Showtec. GUDE offline affects PCs, core devices, and GUDE-fed sensor PSUs. Sensor PSU A failure only affects Sensor A.</p>
+
+    <h3>Network Logic</h3>
+    <p>If a network source fails, downstream devices may remain powered but become unreachable. For example, Sensor Switch offline may leave sensors powered but unreachable.</p>
+
+    <h3>Controller / Service Logic</h3>
+    <p>
+      Sensors may depend on PC 1 / Fusion or PC 2. If PC 1 is offline, Sensor A/B/C can show controller down even if sensor power and network are healthy.
+      If Fusion service fails while PC 1 is reachable, the PC shows service down and mapped sensors show controller unavailable.
+    </p>
+
+    <h2>Fault Injection</h2>
+    <p>The trainer can inject faults such as UPS offline, GUDE offline, Showtec offline, Sensor Switch no lights, fibre disconnected, PC 1 offline, Fusion service failure, Sensor PSU failure, individual sensor offline, network loop, and internet down but LAN powered.</p>
+    <p>Each fault changes the dependency graph and the UI recalculates downstream impact automatically.</p>
+
+    <h2>Scenario Mode</h2>
+    <p>Scenarios are guided troubleshooting exercises. Selecting a scenario loads the matching fault, updates the topology, updates the playbook, and aligns the quiz context.</p>
+    <ul>
+      <li>PC 1 / Fusion offline causing sensor impact</li>
+      <li>PC 1 / Fusion service issue while PC is online</li>
+      <li>Sensor A no power but other sensors healthy</li>
+      <li>Sensors powered but unreachable due to switch/uplink</li>
+      <li>Sensors reachable but Fusion/controller unavailable</li>
+      <li>No lights on sensor switch</li>
+      <li>Range switches offline after fibre/SFP loss</li>
+      <li>Internet down but local devices powered</li>
+      <li>Network loop or unstable switch</li>
+    </ul>
+
+    <h2>Layer Controls</h2>
+    <p>The topology includes layer buttons for Power, Network, Fibre/SFP, Controller, and Impact only. Controller lines are hidden by default to reduce clutter. Controller information remains visible on sensor badges.</p>
+    <p>Impact only mode highlights affected devices and relevant paths while muting healthy unrelated items.</p>
+
+    <h2>Selected Device Focus</h2>
+    <p>When a device is selected, the right panel explains why it is affected across power, network, and controller/service dimensions.</p>
+    <div class="callout">
+      Example: Sensor C may be affected because power is lost through PSU C, network has no link through Sensor Switch,
+      or controller dependency PC 1 / Fusion is unavailable.
+    </div>
+
+    <h2>Playbooks and Decision Tree</h2>
+    <p>The right panel provides a support-friendly workspace with selected scenario, selected device, root cause, symptoms, first checks, tools, safe action, what not to do, escalation, shift handover notes, decision tree, and quiz.</p>
+    <p>The decision tree teaches technicians to scope the issue, confirm power, confirm network, check controller/service health, compare peers, determine LAN vs WAN, and take the smallest safe action.</p>
+
+    <h2>Training Quiz</h2>
+    <p>The quiz tests troubleshooting reasoning rather than memorisation. It covers PC/Fusion controller impact, Fusion service failure, single sensor PSU failures, powered-but-unreachable sensors, sensor switch issues, fibre/SFP failures, and WAN-only incidents.</p>
+
+    <h2>Current Assumptions</h2>
+    <ul>
+      <li>UPS feeds GUDE and Showtec.</li>
+      <li>GUDE powers PC 1, PC 2, router/general switch, and some sensor PSUs.</li>
+      <li>Showtec powers the sensor switch, range switches, and some sensor PSUs.</li>
+      <li>General Switch is the core LAN switch.</li>
+      <li>Sensor Switch provides sensor network connectivity.</li>
+      <li>PC 1 / Fusion controls Sensor A, B, and C.</li>
+      <li>PC 2 controls Sensor D.</li>
+      <li>WAN failure should not mark local LAN devices as failed.</li>
+    </ul>
+
+    <h2>How to Extend the Tool</h2>
+    <p>To add more sensors, add sensor devices, add sensor PSUs if needed, add power/network/controller edges, update <code>RANGE_CONFIG</code>, and add faults or scenarios as needed.</p>
+    <p>To model another site, adjust <code>RANGE_CONFIG</code>, <code>devices</code>, <code>edges</code>, and any site-specific scenarios/playbooks.</p>
+
+    <h2>Summary</h2>
+    <p>
+      The simulator is a dependency-aware training tool. It separates power state, network reachability, fibre/SFP uplink state,
+      controller/service availability, and WAN state. This helps support technicians troubleshoot logically instead of guessing.
+    </p>
+    <div class="callout">
+      A sensor being unavailable does not automatically mean the sensor or PSU failed. The issue may be caused by power,
+      network, fibre/SFP, PC 1 / Fusion, controller services, or upstream LAN/WAN dependencies.
+    </div>
+    <p class="small">Generated from the local simulator workspace.</p>
+  </body>
+</html>

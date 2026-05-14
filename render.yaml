@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: inrange-troubleshooting-simulator
+    runtime: node
+    plan: free
+    buildCommand: npm run build
+    startCommand: npm start
+    envVars:
+      - key: STATIC_ROOT
+        value: dist

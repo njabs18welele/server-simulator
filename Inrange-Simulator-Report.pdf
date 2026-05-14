@@ -1,0 +1,275 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+2 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+4 0 obj
+<< /Length 4658 >>
+stream
+BT /F2 21 Tf 0.06 0.16 0.28 rg 48 790 Td (Inrange Support Troubleshooting Simulator Report) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 759.75 Td (Tool logic, data model, dependency engine, UI workflow, and training purpose.) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 742.75 Td (Audience: Support technicians and trainers.) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 725.75 Td (Purpose: Infrastructure troubleshooting simulation.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 698.75 Td (Purpose) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 676 Td (The simulator is an internal training tool for support technicians. It helps staff understand how) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 662 Td (power, network, fibre/SFP, PC/Fusion, controller services, and sensor dependencies interact in a) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 648 Td (typical Inrange range/server setup.) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 631 Td (Key lesson: a sensor problem is not always a sensor power problem. It may come from sensor power, the) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 617 Td (sensor switch, fibre/SFP, the general network, PC 1 / Fusion, controller services, or WAN/cloud) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 603 Td (connectivity.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 576 Td (Main Files) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 553.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 553.25 Td (src/data.js - topology data, devices, links, faults, scenarios, playbooks, quiz questions, and) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 539.75 Td (configuration.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 524.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 524.25 Td (src/engine.js - dependency logic that calculates device states.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 508.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 508.75 Td (src/app.js - simulator UI, topology, layer controls, playbooks, decision tree, and quiz.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 493.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 493.25 Td (styles.css - visual design, layout, device cards, status colours, lines, groups, and panels.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 477.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 477.75 Td (server.mjs - local static server.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 452.25 Td (High-Level Architecture) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 429.5 Td (The tool is data-driven. It stores the infrastructure model as structured data, then the simulation) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 415.5 Td (engine calculates the result.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 398.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 398.5 Td (Data model: defines devices, links, faults, scenarios, playbooks, and quiz questions.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 383 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 383 Td (Simulation engine: calculates power, network, controller/service, WAN, and impact states.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 367.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 367.5 Td (User interface: displays topology, controls, selected device reasoning, playbooks, decision tree,) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 354 Td (and quiz.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 338.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 338.5 Td (Training workflow: guides support to scope, confirm dependencies, act narrowly, and escalate with) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 325 Td (evidence.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 299.5 Td (Topology Model) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 276.75 Td (The topology is built from devices and dependency links. Main groups are:) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 259.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 259.75 Td (Power Chain: Mains, UPS, GUDE PDU, Showtec PDU.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 244.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 244.25 Td (Network Core: UDM Pro / Router, General Switch.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 228.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 228.75 Td (Workstations / Controllers: PC 1 / Fusion, PC 2 / Support.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 213.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 213.25 Td (Sensor Network: Sensor Switch.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 197.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 197.75 Td (Sensor Power: Sensor PSU A, B, C, D.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 182.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 182.25 Td (Sensor Devices: Sensor A, B, C, D.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 166.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 166.75 Td (Range Edge: Range Switch A, Range Switch B.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 141.25 Td (Example Sensor Model) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 118.5 Td (This means Sensor A depends on Sensor PSU A for power, Sensor Switch for network, and PC 1 / Fusion) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 104.5 Td (for controller/service.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Length 4381 >>
+stream
+0.95 0.97 0.99 rg 48 692 499 108 re f
+0.82 0.87 0.92 RG 48 692 499 108 re S
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 784 Td ({) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 772 Td (  id: "sensorA",) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 760 Td (  label: "Sensor A",) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 748 Td (  type: "Fusion sensor group",) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 736 Td (  powerSource: "sensorPsuA",) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 724 Td (  networkSource: "sensorSwitch",) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 712 Td (  controllerSource: "fusionPc") Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 700 Td (}) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 670 Td (Range Configuration) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 647.25 Td (This makes the model adjustable for different sites. In the current default model, Sensor A/B/C) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 633.25 Td (depend on PC 1 / Fusion, while Sensor D depends on PC 2 / Support.) Tj ET
+0.95 0.97 0.99 rg 48 478.25 499 144 re f
+0.82 0.87 0.92 RG 48 478.25 499 144 re S
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 606.25 Td (export const RANGE_CONFIG = {) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 594.25 Td (  pcs: 2,) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 582.25 Td (  sensors: 4,) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 570.25 Td (  rangeSwitches: 2,) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 558.25 Td (  sensorControllerMap: {) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 546.25 Td (    sensorA: "fusionPc",) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 534.25 Td (    sensorB: "fusionPc",) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 522.25 Td (    sensorC: "fusionPc",) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 510.25 Td (    sensorD: "pc2",) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 498.25 Td (  },) Tj ET
+BT /F3 9 Tf 0.08 0.12 0.16 rg 58 486.25 Td (};) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 456.25 Td (Dependency Types) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 433.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 433.5 Td (Power: brown/orange dashed lines. Shows which device powers another device.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 418 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 418 Td (Network: blue solid lines. Shows LAN reachability.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 402.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 402.5 Td (Fibre/SFP: purple thicker lines. Shows uplink paths.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 387 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 387 Td (Controller/Service: teal dotted lines. Shows sensor dependency on PC/Fusion services.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 361.5 Td (Device States) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 338.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 338.75 Td (Green: healthy.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 323.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 323.25 Td (Red: no power, offline, or direct fault.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 307.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 307.75 Td (Grey: powered but unreachable.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 292.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 292.25 Td (Orange: degraded, service issue, or controller warning.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 276.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 276.75 Td (Device cards show compact badges such as Power OK, No power, Net OK, No link, Ctrl: PC 1, Ctrl) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 263.25 Td (down, Svc OK, Svc down, Direct fault, and Affected upstream.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 237.75 Td (Simulation Logic) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 215 Td (The engine in src/engine.js calculates device state from:) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 198 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 198 Td (direct faults) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 182.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 182.5 Td (power dependency) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 167 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 167 Td (network dependency) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 151.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 151.5 Td (controller/service dependency) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 136 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 136 Td (degraded upstream state) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 120.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 120.5 Td (WAN-only failure) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 105 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 105 Td (fibre/SFP cut) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 89.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 89.5 Td (direct vs indirect impact) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Length 4537 >>
+stream
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 784 Td (Power Logic) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 761.25 Td (If a power source fails, downstream powered devices lose power. For example, UPS offline affects GUDE) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 747.25 Td (and Showtec. GUDE offline affects PCs, core devices, and GUDE-fed sensor PSUs. Sensor PSU A failure) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 733.25 Td (only affects Sensor A.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 706.25 Td (Network Logic) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 683.5 Td (If a network source fails, downstream devices may remain powered but become unreachable. For example,) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 669.5 Td (Sensor Switch offline may leave sensors powered but unreachable.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 642.5 Td (Controller / Service Logic) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 619.75 Td (Sensors may depend on PC 1 / Fusion or PC 2. If PC 1 is offline, Sensor A/B/C can show controller) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 605.75 Td (down even if sensor power and network are healthy. If Fusion service fails while PC 1 is reachable,) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 591.75 Td (the PC shows service down and mapped sensors show controller unavailable.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 564.75 Td (Fault Injection) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 542 Td (The trainer can inject faults such as UPS offline, GUDE offline, Showtec offline, Sensor Switch no) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 528 Td (lights, fibre disconnected, PC 1 offline, Fusion service failure, Sensor PSU failure, individual) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 514 Td (sensor offline, network loop, and internet down but LAN powered.) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 497 Td (Each fault changes the dependency graph and the UI recalculates downstream impact automatically.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 470 Td (Scenario Mode) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 447.25 Td (Scenarios are guided troubleshooting exercises. Selecting a scenario loads the matching fault,) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 433.25 Td (updates the topology, updates the playbook, and aligns the quiz context.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 416.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 416.25 Td (PC 1 / Fusion offline causing sensor impact.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 400.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 400.75 Td (PC 1 / Fusion service issue while PC is online.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 385.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 385.25 Td (Sensor A no power but other sensors healthy.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 369.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 369.75 Td (Sensors powered but unreachable due to switch/uplink.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 354.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 354.25 Td (Sensors reachable but Fusion/controller unavailable.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 338.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 338.75 Td (No lights on sensor switch.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 323.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 323.25 Td (Range switches offline after fibre/SFP loss.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 307.75 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 307.75 Td (Internet down but local devices powered.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 292.25 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 292.25 Td (Network loop or unstable switch.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 266.75 Td (Layer Controls) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 244 Td (The topology includes layer buttons for Power, Network, Fibre/SFP, Controller, and Impact only.) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 230 Td (Controller lines are hidden by default to reduce clutter. Controller information remains visible on) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 216 Td (sensor badges.) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 199 Td (Impact only mode highlights affected devices and relevant paths while muting healthy unrelated items.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 172 Td (Selected Device Focus) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 149.25 Td (When a device is selected, the right panel explains why it is affected across power, network, and) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 135.25 Td (controller/service dimensions.) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 118.25 Td (Example: Sensor C may be affected because power is lost through PSU C, network has no link through) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 104.25 Td (Sensor Switch, or controller dependency PC 1 / Fusion is unavailable.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 77.25 Td (Playbooks and Decision Tree) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Length 3529 >>
+stream
+BT /F1 10.2 Tf 0 0 0 rg 48 794 Td (The right panel provides a support-friendly workspace with selected scenario, selected device, root) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 780 Td (cause, symptoms, first checks, tools, safe action, what not to do, escalation, shift handover notes,) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 766 Td (decision tree, and quiz.) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 749 Td (The decision tree teaches technicians to scope the issue, confirm power, confirm network, check) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 735 Td (controller/service health, compare peers, determine LAN vs WAN, and take the smallest safe action.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 708 Td (Training Quiz) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 685.25 Td (The quiz tests troubleshooting reasoning rather than memorisation. It covers PC/Fusion controller) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 671.25 Td (impact, Fusion service failure, single sensor PSU failures, powered-but-unreachable sensors, sensor) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 657.25 Td (switch issues, fibre/SFP failures, and WAN-only incidents.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 630.25 Td (Current Assumptions) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 607.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 607.5 Td (UPS feeds GUDE and Showtec.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 592 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 592 Td (GUDE powers PC 1, PC 2, router/general switch, and some sensor PSUs.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 576.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 576.5 Td (Showtec powers the sensor switch, range switches, and some sensor PSUs.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 561 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 561 Td (General Switch is the core LAN switch.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 545.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 545.5 Td (Sensor Switch provides sensor network connectivity.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 530 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 530 Td (PC 1 / Fusion controls Sensor A, B, and C.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 514.5 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 514.5 Td (PC 2 controls Sensor D.) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 48 499 Td (-) Tj ET
+BT /F1 10.1 Tf 0 0 0 rg 64 499 Td (WAN failure should not mark local LAN devices as failed.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 473.5 Td (How to Extend the Tool) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 450.75 Td (To add more sensors, add sensor devices, add sensor PSUs if needed, add power/network/controller) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 436.75 Td (edges, update RANGE_CONFIG, and add faults or scenarios as needed.) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 419.75 Td (To model another site, adjust RANGE_CONFIG, devices, edges, and any site-specific) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 405.75 Td (scenarios/playbooks.) Tj ET
+BT /F2 15 Tf 0.08 0.24 0.42 rg 48 378.75 Td (Summary) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 356 Td (The simulator is a dependency-aware training tool. It separates power state, network reachability,) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 342 Td (fibre/SFP uplink state, controller/service availability, and WAN state. This helps support) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 328 Td (technicians troubleshoot logically instead of guessing.) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 311 Td (A sensor being unavailable does not automatically mean the sensor or PSU failed. The issue may be) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 297 Td (caused by power, network, fibre/SFP, PC 1 / Fusion, controller services, or upstream LAN/WAN) Tj ET
+BT /F1 10.2 Tf 0 0 0 rg 48 283 Td (dependencies.) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 4 0 R >>
+endobj
+9 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 5 0 R >>
+endobj
+10 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 6 0 R >>
+endobj
+11 0 obj
+<< /Type /Page /Parent 12 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 1 0 R /F2 2 0 R /F3 3 0 R >> >> /Contents 7 0 R >>
+endobj
+12 0 obj
+<< /Type /Pages /Kids [8 0 R 9 0 R 10 0 R 11 0 R] /Count 4 >>
+endobj
+13 0 obj
+<< /Type /Catalog /Pages 12 0 R >>
+endobj
+xref
+0 14
+0000000000 65535 f 
+0000000009 00000 n 
+0000000079 00000 n 
+0000000154 00000 n 
+0000000222 00000 n 
+0000004932 00000 n 
+0000009365 00000 n 
+0000013954 00000 n 
+0000017535 00000 n 
+0000017682 00000 n 
+0000017829 00000 n 
+0000017977 00000 n 
+0000018125 00000 n 
+0000018203 00000 n 
+trailer
+<< /Size 14 /Root 13 0 R >>
+startxref
+18254
+%%EOF
